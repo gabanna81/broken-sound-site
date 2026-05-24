@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Broken Sound | Админка</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <header class="admin-header">
+      <div>
+        <p>Broken Sound</p>
+        <h1>Мини-админка</h1>
+      </div>
+      <a href="./">На сайт</a>
+    </header>
+
+    <main class="admin-shell">
+      <section class="panel auth-panel">
+        <div>
+          <h2>GitHub</h2>
+          <p>
+            Токен хранится только в этом браузере. Не присылай его в чат и не
+            публикуй в репозитории.
+          </p>
+        </div>
+        <label>
+          GitHub token
+          <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+        </label>
+        <label>
+          Репозиторий
+          <input id="repo" type="text" value="gabanna81/broken-sound-site">
+        </label>
+        <label>
+          Ветка
+          <input id="branch" type="text" value="main">
+        </label>
+        <div class="actions">
+          <button id="loadBtn" type="button">Загрузить данные</button>
+          <button id="saveBtn" class="primary" type="button">Сохранить на GitHub</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <form id="editor" class="editor" autocomplete="off"></form>
+    </main>
+
+    <template id="fieldTemplate">
+      <label class="field">
+        <span></span>
+        <input>
+      </label>
+    </template>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
